@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FinanceTracker</title>
+    <link rel="icon" type="image/x-icon" href="static/favicon.ico">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="page-header">
+        <h1>Personal Finance Tracker</h1>
+        <div class="header-controls" aria-label="Select month and year">
+            <label for="month-select" class="visually-hidden">Month</label>
+            <select id="month-select" name="month" aria-label="Month"></select>
+
+            <label for="year-select" class="visually-hidden">Year</label>
+            <select id="year-select" name="year" aria-label="Year"></select>
+        </div>
+    </header>
+
+    <main>
+        <h2>Add New Expenses</h2>
+        <form action="">
+            <label for="expense-name">Expense Name:</label>
+            <br>
+            <input type="text" id="income" name="income" required>
+            <br>
+            <br>
+            <label for="expenses">Amount:</label>
+            <br>
+            <input type="number" id="expenses" name="expenses" required>
+            <br>
+            <br>
+            <label for="category">Category:</label>
+            <br>
+            <select id="category" name="category" required>
+                <option value="">Select a category</option>
+                <option value="food">Food & Dining</option>
+                <option value="transport">Transport</option>
+                <option value="utilities">Utilities</option>
+                <option value="entertainment">Entertainment</option>
+            </select>
+            <br>
+            <br>
+
+            <label for="date">Date:</label>
+            <br>
+            <input type="date" id="date" name="date" required>
+            </label>
+            <br>
+            <br>
+
+            <label for="addExpense">Add Expense</label>
+            <br>
+            <input type="submit" id="addExpense" value="Add">
+            <br>
+            <br>
+        </form>
+        <h2>Recent Expenses</h2>
+        <ul id="recent-expenses-list">
+            <ul>
+                
+    </main>
+
+<script>
+    (function populateMonthYear() {
+        const monthSelect = document.getElementById('month-select');
+        const yearSelect = document.getElementById('year-select');
+        const months = [
+            'January','February','March','April','May','June',
+            'July','August','September','October','November','December'
+        ];
+        months.forEach((m, i) => {
+            const opt = document.createElement('option');
+            opt.value = i + 1; 
+            opt.textContent = m;
+            monthSelect.appendChild(opt);
+        });
+        const now = new Date();
+        const currentYear = now.getFullYear();
+        const startYear = currentYear - 5;
+        const endYear = currentYear + 5;
+        for (let y = startYear; y <= endYear; y++) {
+            const opt = document.createElement('option');
+            opt.value = y;
+            opt.textContent = y;
+            yearSelect.appendChild(opt);
+        }
+
+        monthSelect.value = now.getMonth() + 1;
+        yearSelect.value = currentYear;
+    })();
+    </script>
+</body>
+</html>
